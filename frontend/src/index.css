@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+* { scrollbar-width: thin; scrollbar-color: #333 #0A0A0A; }
+body { background: #0A0A0A; }
+input[type='range'] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: #26262B; outline: none; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #5EEAD4; cursor: pointer; border: 2px solid #0A0A0A; box-shadow: 0 0 0 1px #5EEAD4; }
+input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #5EEAD4; cursor: pointer; border: 2px solid #0A0A0A; }
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+.live-dot { animation: pulse-dot 1.6s infinite; }
+@keyframes pod-in { from { opacity: 0; transform: scale(.7) } to { opacity: 1; transform: scale(1) } }
+.pod-in { animation: pod-in .45s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+.fade-up { animation: fadeUp .5s ease both; }
