@@ -20,7 +20,7 @@ export default function App() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-black"><Scale size={19} /></div>
             <div>
               <p className="text-base font-extrabold leading-none text-white">Equilibria</p>
-              <p className="text-[11px] text-zinc-500">Real-Time Dynamic Pricing Engine</p>
+              <p className="text-[11px] text-zinc-500">Real-Time Dynamic Pricing Engine · v1.0</p>
             </div>
           </div>
           <div className="flex items-center gap-3">

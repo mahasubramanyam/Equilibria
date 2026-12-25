@@ -13,8 +13,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Inference-009688?style=flat-square&logo=fastapi&logoColor=white)](api/)
 [![Vercel](https://img.shields.io/badge/Vercel-Live%20Demo-000000?style=flat-square&logo=vercel&logoColor=white)](frontend/)
 
-> **Live demo:** import this repo into Vercel (root directory `frontend/`) — or run it locally:
-> `cd frontend && npm install && npm run build` → deploy `frontend/dist`.
+> **🔗 Live demo: [frontend-phi-red-73.vercel.app](https://frontend-phi-red-73.vercel.app)**
 > The demo runs a **client-side fallback inference engine** that mirrors the FastAPI service, so it works standalone with no cluster.
 
 ![Equilibria demo](frontend/src/assets/demo.gif)
