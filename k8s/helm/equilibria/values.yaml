@@ -1,0 +1,29 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/mahasubramanyam/equilibria-api
+  pullPolicy: IfNotPresent
+  tag: "latest"
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8000
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+env:
+  REDIS_URL: "redis://equilibria-redis:6379"
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+  targetConcurrencyUtilizationPercentage: 80
+probes:
+  readinessPath: /ready
+  livenessPath: /health
+  initialDelaySeconds: 5
+  periodSeconds: 10
