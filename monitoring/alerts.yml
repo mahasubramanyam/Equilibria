@@ -1,0 +1,24 @@
+groups:
+  - name: equilibria
+    rules:
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(0.95, sum(rate(equilibria_request_duration_seconds_bucket[5m])) by (le)) > 0.05
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "p95 latency above 50ms target"
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(equilibria_requests_total[5m])) == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "No successful predict requests in 5m — check API pods"
+      - alert: SlowFeatureLookup
+        expr: |
+          histogram_quantile(0.95, sum(rate(equilibria_feature_lookup_seconds_bucket[5m])) by (le)) > 0.01
+        for: 3m
+        labels: { severity: warning }
+        annotations:
+          summary: "Feast/Redis lookup p95 above 10ms budget"

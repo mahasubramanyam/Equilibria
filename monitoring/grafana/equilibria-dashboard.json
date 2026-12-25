@@ -1,0 +1,26 @@
+{
+  "title": "Equilibria — Dynamic Pricing Telemetry",
+  "uid": "equilibria",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "Request Throughput (req/s)", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+     "targets": [{"expr": "sum(rate(equilibria_requests_total[5m]))", "legendFormat": "req/s"}]},
+    {"id": 2, "title": "p50 / p95 / p99 Latency (s)", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+     "targets": [
+       {"expr": "histogram_quantile(0.50, sum(rate(equilibria_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p50"},
+       {"expr": "histogram_quantile(0.95, sum(rate(equilibria_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95"},
+       {"expr": "histogram_quantile(0.99, sum(rate(equilibria_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p99"}]},
+    {"id": 3, "title": "Feature Lookup Duration (s) — Feast/Redis", "type": "timeseries", "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
+     "targets": [{"expr": "histogram_quantile(0.95, sum(rate(equilibria_feature_lookup_seconds_bucket[5m])) by (le))", "legendFormat": "lookup p95 (budget 10ms)"}]},
+    {"id": 4, "title": "Model Inference Duration (s)", "type": "timeseries", "gridPos": {"h": 8, "w": 8, "x": 8, "y": 8},
+     "targets": [{"expr": "histogram_quantile(0.95, sum(rate(equilibria_inference_seconds_bucket[5m])) by (le))", "legendFormat": "inference p95"}]},
+    {"id": 5, "title": "Pod Replica Count (HPA)", "type": "stat", "gridPos": {"h": 8, "w": 8, "x": 16, "y": 8},
+     "targets": [{"expr": "kube_horizontalpodautoscaler_status_current_replicas{horizontalpodautoscaler='equilibria-api'}", "legendFormat": "replicas"}]}
+  ],
+  "templating": {"list": []},
+  "annotations": {"list": []},
+  "editable": true
+}
